@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Teacher App — User Manual</title>
+  <meta name="description" content="User manual for the Teacher Mobile App — login, dashboard, offline workflow, results entry, timetables, settings and support.">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#0ea5a4;
+      --glass: rgba(255,255,255,0.03);
+      --max-width:1100px;
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071028 0%,#081426 60%);color:#e6eef6;line-height:1.45}
+    .container{max-width:var(--max-width);margin:36px auto;padding:24px}
+
+    header{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64px;background:linear-gradient(135deg,var(--accent),#34d399);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#042026}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .layout{display:grid;grid-template-columns:260px 1fr;gap:20px}
+
+    /* Sidebar */
+    nav.sidebar{position:sticky;top:24px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;height:calc(100vh - 120px);overflow:auto}
+    nav .toc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+    nav a{padding:10px;border-radius:10px;color:var(--muted);text-decoration:none;display:flex;gap:10px;align-items:center}
+    nav a:hover{background:var(--glass);color:#fff}
+    nav a.active{background:linear-gradient(90deg,rgba(14,165,164,0.12),rgba(52,211,153,0.06));color:#a7f3eb}
+
+    /* Content */
+    main.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:var(--radius)}
+    section{margin-bottom:22px}
+    section h2{margin:0 0 8px;font-size:18px}
+    section p{color:var(--muted);margin:0 0 12px}
+
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:center;margin-bottom:24px}
+    .hero .kpi{display:flex;gap:12px;flex-wrap:wrap}
+    .kpi .chip{background:linear-gradient(180deg,#081527,#061425);padding:10px;border-radius:10px;min-width:120px}
+    .screenshot{background:#061425;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center}
+    .screenshot img{max-width:100%;height:auto;border-radius:8px;display:block}
+
+    /* feature cards */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .feature{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:14px;border-radius:12px}
+    .feature h3{margin:0 0 8px;font-size:15px}
+    .code{background:#021026;padding:12px;border-radius:8px;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;font-size:13px;color:#9ae6e3}
+
+    /* form example */
+    .form-row{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#042026;font-weight:600;text-decoration:none}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    .placeholder{width:100%;height:auto;background:linear-gradient(90deg,#051226,#07112a);display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--muted)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:900px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.sidebar{height:auto;position:relative}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TA</div>
+        <div>
+          <h1>Teacher App — User Manual</h1>
+          <p class="lead">A clear, modern documentation for teachers using the mobile app — login, dashboard, offline workflow, results entry, timetables, and settings.</p>
+        </div>
+      </div>
+      <div style="margin-left:auto;color:var(--muted);font-size:13px">Version: 1.0 • Last updated: <span id="lastUpdated">Sep 8, 2025</span></div>
+    </header>
+
+    <div class="layout">
+      <nav class="sidebar" aria-label="Table of contents">
+        <ul class="toc">
+          <li><a href="#login" class="active">Login & First-time setup</a></li>
+          <li><a href="#dashboard">Dashboard overview</a></li>
+          <li><a href="#results">Viewing & Filling Mock Results</a></li>
+          <li><a href="#offline">Offline workflow & Caching</a></li>
+          <li><a href="#timetable">Timetable</a></li>
+          <li><a href="#settings">Profile & Credentials</a></li>
+          <li><a href="#security">Security & Best Practices</a></li>
+          <li><a href="#faqs">FAQs</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </nav>
+
+      <main class="card" id="main-content">
+
+        <section class="hero">
+          <div>
+            <h2>Quick tour</h2>
+            <p class="lead">This manual walks teachers through signing in, browsing the dashboard cards (O-Level, A-Level, Pre-mocks, Terminal sequences), filling marks, working offline, and publishing results.</p>
+
+            <div class="kpi" style="margin-top:12px">
+              <div class="chip"><strong>Offline-ready</strong><div style="font-size:12px;color:var(--muted)">Save and edit before pushing online</div></div>
+              <div class="chip"><strong>Auto-calculated Grades</strong><div style="font-size:12px;color:var(--muted)">Enter % marks — grades computed instantly</div></div>
+              <div class="chip"><strong>Sync with Admin</strong><div style="font-size:12px;color:var(--muted)">Fetch latest timetables & sequences</div></div>
+            </div>
+
+          </div>
+
+          <aside class="screenshot" aria-hidden="true">
+            <!-- placeholder screenshot; replace src with real screenshots named login.png, dashboard.png etc. -->
+            <img src="login.jpg" alt="Login screen placeholder" id="mainScreenshot"/>
+          </aside>
+        </section>
+
+        <!-- LOGIN -->
+        <section id="login">
+          <h2>Login & First-time setup</h2>
+          <p>Teachers sign in using credentials created by an Administrator: <strong> Name</strong> (used as the password) and <strong>Number</strong> (used as the main email/username). After the first successful login teachers can change both name and password via Settings.</p>
+
+          <div class="grid" style="margin-top:10px">
+            <div class="feature">
+              <h3>Login screen</h3>
+              <p>Enter your number and name (initial admin-provided name) to sign in. The app stores credentials locally so you remain signed in across sessions — see "Offline workflow" section.</p>
+              <div class="placeholder" ><img src="login.jpg" style="height: 100%;  width: 100%;" alt="Login screen placeholder" id="mainScreenshot"/></div>
+            </div>
+
+            <div class="feature">
+              <h3>Password & name policy</h3>
+              <p>Admins create the default credentials. Teachers are encouraged to change them after first login. Password rules recommended by the school:</p>
+              <ul style="color:var(--muted);font-size:13px;margin:8px 0 0;padding-left:18px">
+                <li>Minimum 6 characters</li>
+                <li>Avoid using simple department identifiers as the final password</li>
+                <li>Use letters and numbers for stronger security</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+          <h2>Dashboard overview</h2>
+          <p>The dashboard is the central page after login. It contains cards And Tabs for different result types and quick actions. Cards include:</p>
+          <ul style="color:var(--muted);font-size:13px;padding-left:18px">
+            <li>Field O-Level marks</li>
+            <li>Field A-Level marks</li>
+            <li>A-Level mock marks</li>
+            <li>Field pre-mock marks (O & A)</li>
+            <li>Terminal results (1st, 2nd, 3rd sequences)</li>
+            <li>Timetable</li>
+          </ul>
+
+          <div class="grid" style="margin-top:12px">
+            <div class="feature">
+              <h3>How to navigate</h3>
+              <p>Tap a card to open a list of students for that category. Each student row has 
+                editable inputs for marks (percentages). When you type a mark the grade is calculated
+                 automatically.
+                Now Depending on the king of navigation you want to do we have set up the different cards for you to tab on.
+              when you fill each results we have set up a page were you go through what you have field before submiting online.
+            if you want to edit go again and filled the marks all over and save it will update it automatically</p>
+            </div>
+
+            <div class="feature">
+              <h3>Example Dashboard</h3>
+              <div class="placeholder"><img src="dash.jpg" style="height: 100%;  width: 100%;" alt="Login screen placeholder" id="mainScreenshot"/></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section id="results">
+          <h2>Viewing & Filling Mock Results</h2>
+          <p>Teachers fetch the relevant category then fill marks for each student. The app calculates grades automatically from percentage values and lets you store results locally before publishing them online.</p>
+
+          <div style="margin-top:12px">
+            <h3 style="margin-bottom:6px">Steps to enter marks</h3>
+            <ol style="color:var(--muted);font-size:13px;padding-left:18px">
+              <li>Select the card (e.g., "O-Level marks") from the dashboard.</li>
+              <li>The app loads the student list. If you previously cached data it will show the cached list when offline.</li>
+              <li>Enter percentage marks in the provided input fields for each subject.</li>
+              <li>The grade is calculated instantly and shown next to the input.</li>
+              <li>When you finish, click <strong>Store Offline</strong> to save locally or <strong>Push Online</strong> to sync with the server (see Offline section).</li>
+            </ol>
+
+            <div style="margin-top:12px" class="code">
+              // Example grade calculation (client-side): grade = percentage >= 70 ? 'A' : percentage >= 60 ? 'B' : percentage >= 50 ? 'C' : 'F'
+            </div>
+             <div style="margin-top:12px" class="grid">
+     <div class="feature">
+              <h3>Alevel Mock Tab</h3>
+              <div class="placeholder"><img src="mock.jpg" style="height: 100%;  width: 100%;" alt="Login screen placeholder" id="mainScreenshot"/></div>
+            </div>
+             <div class="feature">
+              <h3>Example Offline Submision(click save offline first)</h3>
+              <div class="placeholder"><img src="Filledmark.jpg" style="height: 100%;  width: 100%;" alt="Login screen placeholder" id="mainScreenshot"/></div>
+            </div>
+</div>
+  <div style="margin-top:12px" class="grid">
+     <div class="feature">
+              <h3>View Offline Submision Tab</h3>
+              <div class="placeholder"><img src="filled.jpg" style="height: 100%;  width: 100%;" alt="Login screen placeholder" id="mainScreenshot"/></div>
+            </div>
+             <div class="feature">
+              <h3>View Of The Offline Mark(You can delete if not accurate)</h3>
+              <div class="placeholder"><img src="view.jpg" style="height: 100%;  width: 100%;" alt="Login screen placeholder" id="mainScreenshot"/></div>
+            </div>
+</div>
+  <div style="margin-top:12px" class="grid">
+     <div class="feature">
+              <h3>Afte Checking You Can Now submit Online</h3>
+              <div class="placeholder"><img src="WhatsApp Image 2025-09-08 at 03.09.33_90d8f57a.jpg" style="height: 100%;  width: 100%;" alt="Login screen placeholder" id="mainScreenshot"/></div>
+           
+            </div>
+             <div class="feature">
+              <h3>SYNCHROUNISASION</h3>
+              <div class="placeholder">Thesame will go for all marks you want to fill</div>
+            </div>
+</div>
+            <div style="margin-top:12px" class="grid">
+              <div class="feature">
+                <h3>Editing & validation</h3>
+                <p>You can edit any cached result before pushing. The app validates percentage inputs (0–100) and highlights invalid entries.</p>
+              </div>
+
+              <div class="feature">
+                <h3>Batch actions</h3>
+                <p>Use the top action bar to "Save All Offline", "Validate Marks", and "Push Online". If validation fails the app shows row-level errors.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- OFFLINE -->
+        <section id="offline">
+          <h2>Offline workflow & Caching</h2>
+          <p>The app is built to work fully offline. When online, the app fetches the latest records and caches them locally so teachers can continue working without connectivity.</p>
+
+          <div class="grid" style="margin-top:12px">
+            <div class="feature">
+              <h3>How caching works</h3>
+              <p>When you tap <strong>Store Offline</strong> the current session's students and any marks you have entered are persisted to device storage (cache). That cached data is available anytime while offline.</p>
+            </div>
+
+            <div class="feature">
+              <h3>Syncing</h3>
+              <p>When reconnecting the app compares local cached changes with server state. The UI will show a review screen where you can resolve conflicts and then push your updates.</p>
+            </div>
+
+            <div class="feature">
+              <h3>Offline-first design considerations</h3>
+              <ul style="color:var(--muted);font-size:13px;padding-left:18px">
+                <li>Always press Store Offline before starting long data entry sessions.</li>
+                <li>Validate marks locally before pushing — the app offers a validation step.</li>
+                <li>Keep an eye on sync logs (Settings → Sync History) for errors.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- TIMETABLE -->
+        <section id="timetable">
+          <h2>Timetable</h2>
+          <p>Teachers can view their timetable on the dashboard. Admins may update timetables from the admin panel — when changes are made and pushed the teacher's app fetches the latest timetable and replaces the cached timetable.</p>
+
+          <div class="grid" style="margin-top:12px">
+            <div class="feature">
+              <h3>Accessing timetable</h3>
+              <p>Tap the Timetable card on the dashboard. If an update exists the app will show a banner: "New timetable available → Tap to refresh".</p>
+            </div>
+
+            <div class="feature">
+              <h3>Example view</h3>
+             <div class="placeholder"><img src="WhatsApp Image 2025-09-08 at 03.25.40_c569ed4d.jpg" style="height: 100%;  width: 100%;" alt="Login screen placeholder" id="mainScreenshot"/></div>
+            
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings">
+          <h2>Profile & Credentials</h2>
+          <p>From Settings teachers can update the name and number used to sign in, reset their password, and view sync history. Recommended flow:</p>
+          <ol style="color:var(--muted);font-size:13px;padding-left:18px">
+            <li>Open Settings → Profile.</li>
+            <li>Change Name and/or Number. Tap Save.</li>
+            <li>To change password: Settings → Security → Change Password. Follow password rules and Save.</li>
+          </ol>
+
+          <div style="margin-top:12px" class="grid">
+            <div class="feature">
+              <h3>Safety notes</h3>
+              <p>After changing credentials, the app will re-authenticate in the background. If re-auth fails, your previous credentials will remain cached until you re-login manually.</p>
+            </div>
+
+            <div class="feature">
+              <h3>Example screenshot</h3>
+              <div class="placeholder"><img src="WhatsApp Image 2025-09-08 at 03.29.38_7be32a96.jpg" style="height: 100%;  width: 100%;" alt="Login screen placeholder" id="mainScreenshot"/></div>
+            
+            </div>
+          </div>
+        </section>
+
+        <!-- SECURITY -->
+        <section id="security">
+          <h2>Security & Best Practices</h2>
+          <p>Schools should enforce strong admin account policies and periodically refresh credentials. For teachers:</p>
+          <ul style="color:var(--muted);font-size:13px;padding-left:18px">
+            <li>Do not share your login number and name with others.</li>
+            <li>Log out on shared devices.</li>
+            <li>Use strong, memorable passwords after first login.</li>
+            <li>Report suspicious activity to Admin promptly.</li>
+          </ul>
+        </section>
+
+        <!-- FAQS -->
+        <section id="faqs">
+          <h2>FAQs</h2>
+          <div style="color:var(--muted);font-size:13px">
+            <strong>Q:</strong> I lost my number/credential — what do I do?<br>
+            <strong>A:</strong> Contact your Administrator to reset your credentials.
+            <hr style="opacity:0.06;margin:12px 0">
+            <strong>Q:</strong> I pushed results but they are missing online — why?<br>
+            <strong>A:</strong> Check Sync History and error messages. Try to re-push or contact Admin if server rejects data.
+          </div>
+        </section>
+
+        <section id="support">
+          <h2>Support</h2>
+          <p>If you need hands-on help the school IT Admin will provide access. For bugs or feature requests include the app version and a screenshot of the issue.</p>
+
+          <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+            <a class="btn" href="#" id="downloadPdf">Print / Export as PDF</a>
+            <a class="btn ghost" href="#" id="openExamples">Open example screenshots</a>
+          </div>
+        </section>
+
+        <footer>
+          © <span id="year"></span> Teacher App — Built for schools • File: teacher-app-user-manual.html
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Tiny interactive helpers for the manual
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Navigation highlight
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+      })
+    })
+
+    // Replace screenshot placeholder with named placeholder if available
+    const mainScreenshot = document.getElementById('mainScreenshot');
+    // You can replace this src with: login.png, dashboard.png, results.png etc.
+    // If you want to programmatically load local images you can use the file input or drag-drop.
+
+    // Print/export to PDF
+    document.getElementById('downloadPdf').addEventListener('click', e=>{
+      e.preventDefault();
+      window.print();
+    })
+
+    // Open examples - small demo that opens placeholder images in new tabs
+    document.getElementById('openExamples').addEventListener('click', e=>{
+      e.preventDefault();
+      const imgs = ['login.jpg','placeholder-dashboard.png','placeholder-results.png'];
+      imgs.forEach(src=>{
+        // attempt to open, if not available user will replace with actual screenshot filenames
+        window.open(src, '_blank');
+      })
+    })
+
+    // small advisory in document content
+    // Note for you: Replace the placeholder images referenced (placeholder-login.png etc.) with your real screenshots.
+  </script>
+</body>
+</html>
